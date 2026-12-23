@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1, "id": "frostarmor", "name": "Relics-of-Ermor-better-armor", "version": "1.19.0",
-  "description": "Renders the Frost, Ember, Venom, Void, Celestial, Solar, Lunar, Hell, Drake, Ocean, Crypt, Fallen, Crimson and Warlord armor, the jointed wings of Frostwings, Emberwings, Venomwings, Voidwings, Seraphwings, Solarwings, Lunarwings, Hellwings, Infernowings, Mantawings, Cryptwings, Fallenwings, Crimsonwings and Tenguwings and the horses Froststeed, Embersteed, Venomsteed, Voidsteed, Skywarden, Solarsteed, Lunarsteed, Hellsteed, Flamesteed, Seaforge, Bonesteed, Fallensteed, Crimsonsteed and Shogunsteed while the Relics of Ermor resource pack is active.",
+  "schemaVersion": 1, "id": "frostarmor", "name": "Relics-of-Ermor-better-armor", "version": "1.24.0",
+  "description": "Renders the Frost, Ember, Venom, Void, Celestial, Solar, Lunar, Hell, Drake, Ocean, Crypt, Fallen, Crimson, Warlord, Pharaoh, Dwarf, Phoenix, Titan and Druid armor, the jointed wings of Frostwings, Emberwings, Venomwings, Voidwings, Seraphwings, Solarwings, Lunarwings, Hellwings, Infernowings, Mantawings, Cryptwings, Fallenwings, Crimsonwings, Tenguwings, Horuswings, Forgewings, Phoenixwings, Crystalwings and Leafwings and the horses Froststeed, Embersteed, Venomsteed, Voidsteed, Skywarden, Solarsteed, Lunarsteed, Hellsteed, Flamesteed, Seaforge, Bonesteed, Fallensteed, Crimsonsteed, Shogunsteed, Pharaohsteed, Dwarfsteed, Phoenixsteed, Titansteed and Grovesteed while the Relics of Ermor resource pack is active.",
   "environment": "client", "mixins": ["frostarmor.mixins.json"],
   "depends": {"fabricloader": ">=0.20.1", "minecraft": "26.4.1", "java": ">=25"}
 }

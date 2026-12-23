@@ -17,7 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.*;
 import net.minecraft.world.phys.Vec3;
 
-/** Frostwings, Emberwings, Venomwings, Voidwings, Seraphwings, Solarwings, Lunarwings, Hellwings, Infernowings, Mantawings, Cryptwings, Fallenwings, Crimsonwings and Tenguwings: an elytra with one of these names is drawn as jointed dragon wings on a harness. */
+/** Frostwings, Emberwings, Venomwings, Voidwings, Seraphwings, Solarwings, Lunarwings, Hellwings, Infernowings, Mantawings, Cryptwings, Fallenwings, Crimsonwings, Tenguwings, Horuswings, Forgewings, Phoenixwings, Crystalwings and Leafwings: an elytra with one of these names is drawn as jointed dragon wings on a harness. */
 public final class Wings {
     private static final List<Look> LOOKS;
     private static final String[] PIECES = {"arm", "inner", "mid", "outer", "claw"};
@@ -25,7 +25,7 @@ public final class Wings {
         // Harness first, then the five pieces of the left and of the right wing.
         var parts = new ArrayList<>(List.of("harness"));
         for (var side : List.of("left", "right")) for (var piece : PIECES) parts.add(piece + "_" + side);
-        LOOKS = Look.all("Frostwings", "Emberwings", "Venomwings", "Voidwings", "Seraphwings", "Solarwings", "Lunarwings", "Hellwings", "Infernowings", "Mantawings", "Cryptwings", "Fallenwings", "Crimsonwings", "Tenguwings", parts.toArray(String[]::new));
+        LOOKS = Look.all("Frostwings", "Emberwings", "Venomwings", "Voidwings", "Seraphwings", "Solarwings", "Lunarwings", "Hellwings", "Infernowings", "Mantawings", "Cryptwings", "Fallenwings", "Crimsonwings", "Tenguwings", "Horuswings", "Forgewings", "Phoenixwings", "Crystalwings", "Leafwings", parts.toArray(String[]::new));
     }
 
     public static boolean matches(ItemStack stack) {
@@ -131,24 +131,27 @@ public final class Wings {
         private static float cos(float a) { return (float) Math.cos(a); }
     }
 
-    /** Frost, small flames, drops of venom, violet sparks of the void glints of light or golden sparks of the sun fall off the tips of the wings in flight. */
+    /** Frost, small flames, drops of venom, violet sparks of the void glints of light golden sparks of the sun, burning feathers of the phoenix or leaves of the forest fall off the tips of the wings in flight. */
     public static void trail(LivingEntity wearer, Flight flight) {
         double speed = wearer.getDeltaMovement().length();
         if (speed < .45 || flight.left() < .5f || wearer.isInvisible() ) return;
         var stack = wearer.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
         if (!matches(stack)) return;
         var particle = particle(stack);
+        var set = Look.find(LOOKS, stack).model().getNamespace();
         var random = wearer.getRandom();
         if (random.nextBoolean()) return;
         for (int side = 1; side >= -1; side -= 2) {
             if (random.nextFloat() > Math.min(.9, speed * .7)) continue;
             var tip = tip(wearer.position(), wearer.getXRot(), wearer.getYRot(), side, side > 0 ? flight.left() : flight.right(), flight.phase(), flight.power());
-            wearer.level().addParticle(particle, tip.x + (random.nextDouble() - .5) * .3, tip.y + (random.nextDouble() - .5) * .3, tip.z + (random.nextDouble() - .5) * .3, 0, -.01, 0);
+            double x = tip.x + (random.nextDouble() - .5) * .3, y = tip.y + (random.nextDouble() - .5) * .3, z = tip.z + (random.nextDouble() - .5) * .3;
+            boolean shed = set.equals("phoenixarmor") ? Plume.shed(wearer.level(), x, y, z) : set.equals("druidarmor") && Leaf.shed(wearer.level(), x, y, z);
+            if (!shed) wearer.level().addParticle(particle, x, y, z, 0, -.01, 0);
         }
     }
 
     static SimpleParticleType particle(ItemStack stack) {
-        return switch (LOOKS.indexOf(Look.find(LOOKS, stack))) { case 1 -> ParticleTypes.SMALL_FLAME; case 2 -> ParticleTypes.ITEM_SLIME; case 3 -> ParticleTypes.REVERSE_PORTAL; case 4 -> ParticleTypes.END_ROD; case 5 -> ParticleTypes.WAX_ON; case 6 -> ParticleTypes.ELECTRIC_SPARK; case 7 -> ParticleTypes.LAVA; case 8 -> ParticleTypes.FLAME; case 9 -> ParticleTypes.SPLASH; case 10 -> ParticleTypes.SOUL; case 11 -> ParticleTypes.END_ROD; case 12 -> ParticleTypes.CRIMSON_SPORE; case 13 -> ParticleTypes.CHERRY_LEAVES; default -> ParticleTypes.SNOWFLAKE; };
+        return switch (LOOKS.indexOf(Look.find(LOOKS, stack))) { case 1 -> ParticleTypes.SMALL_FLAME; case 2 -> ParticleTypes.ITEM_SLIME; case 3 -> ParticleTypes.REVERSE_PORTAL; case 4 -> ParticleTypes.END_ROD; case 5 -> ParticleTypes.WAX_ON; case 6 -> ParticleTypes.ELECTRIC_SPARK; case 7 -> ParticleTypes.LAVA; case 8 -> ParticleTypes.FLAME; case 9 -> ParticleTypes.SPLASH; case 10 -> ParticleTypes.SOUL; case 11 -> ParticleTypes.END_ROD; case 12 -> ParticleTypes.CRIMSON_SPORE; case 13 -> ParticleTypes.CHERRY_LEAVES; case 14 -> ParticleTypes.WAX_ON; case 15 -> ParticleTypes.SMOKE; case 16 -> ParticleTypes.SMALL_FLAME; case 17 -> ParticleTypes.END_ROD; case 18 -> ParticleTypes.COMPOSTER; default -> ParticleTypes.SNOWFLAKE; };
     }
 
     /** Roughly where the tip of a wing is: the flying body lies along the view, its shoulders 1.3 blocks from the feet. */
