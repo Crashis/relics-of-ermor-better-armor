@@ -1,0 +1,4 @@
+{
+  "required": true, "package": "cz.sturc.frostarmor.mixin", "compatibilityLevel": "JAVA_25",
+  "client": ["HelmetMixin", "ArmorPieceMixin", "EquineBones", "HorseStateMixin", "HorseRendererMixin", "VanillaHorseMixin", "HorseLayersMixin", "HorseMarkingMixin", "WingsLayerMixin", "ElytraBeatMixin", "WingStateMixin", "WingExtractMixin"], "injectors": {"defaultRequire": 1}
+}
