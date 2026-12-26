@@ -18,12 +18,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.*;
 
-/** Froststeed, Embersteed, Venomsteed, Voidsteed, Skywarden, Solarsteed, Lunarsteed, Hellsteed, Flamesteed, Seaforge, Bonesteed, Fallensteed, Crimsonsteed, Shogunsteed, Pharaohsteed, Dwarfsteed, Phoenixsteed, Titansteed and Grovesteed: a horse with such a name, or one wearing horse armor with such a name, is drawn from the pack's own models. */
+/** Froststeed, Embersteed, Venomsteed, Voidsteed, Skywarden, Solarsteed, Lunarsteed, Hellsteed, Flamesteed, Seaforge, Bonesteed, Fallensteed, Crimsonsteed, Shogunsteed, Pharaohsteed, Dwarfsteed, Phoenixsteed, Titansteed, Grovesteed and Soulsteed: a horse with such a name, or one wearing horse armor with such a name, wears the pack's own armor over the vanilla horse. */
 public final class Steed extends RenderLayer<HorseRenderState, HorseModel> {
-    /** The head is carved along the line of the face, 50 degrees away from the resting bone. */
-    static final float HEAD_TURN = -50;
+    /** The head armor is carved along the resting bone, so it needs no turn. */
+    static final float HEAD_TURN = 0;
     private static final String[] PARTS = {"body", "tail", "head", "hind_left", "hind_right", "fore_left", "fore_right", "saddle"};
-    private static final List<Look> LOOKS = Look.all("Froststeed", "Embersteed", "Venomsteed", "Voidsteed", "Skywarden", "Solarsteed", "Lunarsteed", "Hellsteed", "Flamesteed", "Seaforge", "Bonesteed", "Fallensteed", "Crimsonsteed", "Shogunsteed", "Pharaohsteed", "Dwarfsteed", "Phoenixsteed", "Titansteed", "Grovesteed", PARTS);
+    private static final List<Look> LOOKS = Look.all("Froststeed", "Embersteed", "Venomsteed", "Voidsteed", "Skywarden", "Solarsteed", "Lunarsteed", "Hellsteed", "Flamesteed", "Seaforge", "Bonesteed", "Fallensteed", "Crimsonsteed", "Shogunsteed", "Pharaohsteed", "Dwarfsteed", "Phoenixsteed", "Titansteed", "Grovesteed", "Soulsteed", PARTS);
 
     public Steed(RenderLayerParent<HorseRenderState, HorseModel> renderer) {
         super(renderer);

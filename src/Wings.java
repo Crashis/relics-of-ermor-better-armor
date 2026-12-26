@@ -17,7 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.*;
 import net.minecraft.world.phys.Vec3;
 
-/** Frostwings, Emberwings, Venomwings, Voidwings, Seraphwings, Solarwings, Lunarwings, Hellwings, Infernowings, Mantawings, Cryptwings, Fallenwings, Crimsonwings, Tenguwings, Horuswings, Forgewings, Phoenixwings, Crystalwings and Leafwings: an elytra with one of these names is drawn as jointed dragon wings on a harness. */
+/** Frostwings, Emberwings, Venomwings, Voidwings, Seraphwings, Solarwings, Lunarwings, Hellwings, Infernowings, Mantawings, Cryptwings, Fallenwings, Crimsonwings, Tenguwings, Horuswings, Forgewings, Phoenixwings, Crystalwings, Leafwings and Soulwings: an elytra with one of these names is drawn as jointed dragon wings on a harness. */
 public final class Wings {
     private static final List<Look> LOOKS;
     private static final String[] PIECES = {"arm", "inner", "mid", "outer", "claw"};
@@ -25,7 +25,7 @@ public final class Wings {
         // Harness first, then the five pieces of the left and of the right wing.
         var parts = new ArrayList<>(List.of("harness"));
         for (var side : List.of("left", "right")) for (var piece : PIECES) parts.add(piece + "_" + side);
-        LOOKS = Look.all("Frostwings", "Emberwings", "Venomwings", "Voidwings", "Seraphwings", "Solarwings", "Lunarwings", "Hellwings", "Infernowings", "Mantawings", "Cryptwings", "Fallenwings", "Crimsonwings", "Tenguwings", "Horuswings", "Forgewings", "Phoenixwings", "Crystalwings", "Leafwings", parts.toArray(String[]::new));
+        LOOKS = Look.all("Frostwings", "Emberwings", "Venomwings", "Voidwings", "Seraphwings", "Solarwings", "Lunarwings", "Hellwings", "Infernowings", "Mantawings", "Cryptwings", "Fallenwings", "Crimsonwings", "Tenguwings", "Horuswings", "Forgewings", "Phoenixwings", "Crystalwings", "Leafwings", "Soulwings", parts.toArray(String[]::new));
     }
 
     public static boolean matches(ItemStack stack) {
@@ -151,7 +151,7 @@ public final class Wings {
     }
 
     static SimpleParticleType particle(ItemStack stack) {
-        return switch (LOOKS.indexOf(Look.find(LOOKS, stack))) { case 1 -> ParticleTypes.SMALL_FLAME; case 2 -> ParticleTypes.ITEM_SLIME; case 3 -> ParticleTypes.REVERSE_PORTAL; case 4 -> ParticleTypes.END_ROD; case 5 -> ParticleTypes.WAX_ON; case 6 -> ParticleTypes.ELECTRIC_SPARK; case 7 -> ParticleTypes.LAVA; case 8 -> ParticleTypes.FLAME; case 9 -> ParticleTypes.SPLASH; case 10 -> ParticleTypes.SOUL; case 11 -> ParticleTypes.END_ROD; case 12 -> ParticleTypes.CRIMSON_SPORE; case 13 -> ParticleTypes.CHERRY_LEAVES; case 14 -> ParticleTypes.WAX_ON; case 15 -> ParticleTypes.SMOKE; case 16 -> ParticleTypes.SMALL_FLAME; case 17 -> ParticleTypes.END_ROD; case 18 -> ParticleTypes.COMPOSTER; default -> ParticleTypes.SNOWFLAKE; };
+        return switch (LOOKS.indexOf(Look.find(LOOKS, stack))) { case 1 -> ParticleTypes.SMALL_FLAME; case 2 -> ParticleTypes.ITEM_SLIME; case 3 -> ParticleTypes.REVERSE_PORTAL; case 4 -> ParticleTypes.END_ROD; case 5 -> ParticleTypes.WAX_ON; case 6 -> ParticleTypes.ELECTRIC_SPARK; case 7 -> ParticleTypes.LAVA; case 8 -> ParticleTypes.FLAME; case 9 -> ParticleTypes.SPLASH; case 10 -> ParticleTypes.SOUL; case 11 -> ParticleTypes.END_ROD; case 12 -> ParticleTypes.CRIMSON_SPORE; case 13 -> ParticleTypes.CHERRY_LEAVES; case 14 -> ParticleTypes.WAX_ON; case 15 -> ParticleTypes.SMOKE; case 16 -> ParticleTypes.SMALL_FLAME; case 17 -> ParticleTypes.END_ROD; case 18 -> ParticleTypes.COMPOSTER; case 19 -> ParticleTypes.FLAME; default -> ParticleTypes.SNOWFLAKE; };
     }
 
     /** Roughly where the tip of a wing is: the flying body lies along the view, its shoulders 1.3 blocks from the feet. */

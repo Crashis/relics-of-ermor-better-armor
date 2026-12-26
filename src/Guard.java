@@ -18,7 +18,7 @@ public final class Guard {
     private static final Set<Item> CHESTPLATES = Set.of(Items.LEATHER_CHESTPLATE, Items.CHAINMAIL_CHESTPLATE,
         Items.COPPER_CHESTPLATE, Items.IRON_CHESTPLATE, Items.GOLDEN_CHESTPLATE, Items.DIAMOND_CHESTPLATE,
         Items.NETHERITE_CHESTPLATE);
-    private static final List<Look> LOOKS = Look.all("Frostguard", "Emberheart", "Venomheart", "Voidheart", "Dawnheart", "Solarheart", "Lunarheart", "Furnaceheart", "Wyrmheart", "Oceanheart", "Soulcage", "Fallenheart", "Crimsonheart", "Shogunheart", "Pharaohheart", "Dwarfheart", "Phoenixheart", "Titanheart", "Oakheart", "body", "left", "right");
+    private static final List<Look> LOOKS = Look.all("Frostguard", "Emberheart", "Venomheart", "Voidheart", "Dawnheart", "Solarheart", "Lunarheart", "Furnaceheart", "Wyrmheart", "Oceanheart", "Soulcage", "Fallenheart", "Crimsonheart", "Shogunheart", "Pharaohheart", "Dwarfheart", "Phoenixheart", "Titanheart", "Oakheart", "Soulheart", "body", "left", "right");
 
     public static boolean matches(ItemStack stack) {
         return CHESTPLATES.contains(stack.getItem()) && Look.find(LOOKS, stack) != null;

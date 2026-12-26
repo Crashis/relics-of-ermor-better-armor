@@ -14,7 +14,7 @@ public final class Crown {
     private static final Set<Item> HELMETS = Set.of(Items.LEATHER_HELMET, Items.CHAINMAIL_HELMET,
         Items.COPPER_HELMET, Items.IRON_HELMET, Items.GOLDEN_HELMET, Items.DIAMOND_HELMET,
         Items.NETHERITE_HELMET, Items.TURTLE_HELMET);
-    private static final List<Look> LOOKS = Look.all("Frostcrown", "Embercrown", "Venomcrown", "Voidcrown", "Seraphcrown", "Solarcrown", "Moonveil", "Hellcrown", "Dragonlord", "Abyssal Crown", "Cryptlord", "Fallencrown", "Crimsoncrown", "Onicrown", "Anubiscrown", "Dwarfcrown", "Phoenixcrown", "Titancrown", "Antlercrown");
+    private static final List<Look> LOOKS = Look.all("Frostcrown", "Embercrown", "Venomcrown", "Voidcrown", "Seraphcrown", "Solarcrown", "Moonveil", "Hellcrown", "Dragonlord", "Abyssal Crown", "Cryptlord", "Fallencrown", "Crimsoncrown", "Onicrown", "Anubiscrown", "Dwarfcrown", "Phoenixcrown", "Titancrown", "Antlercrown", "Soulcrown");
     static Supplier<ResourceManager> resources = () -> Minecraft.getInstance().getResourceManager();
 
     public static boolean matches(ItemStack stack) {

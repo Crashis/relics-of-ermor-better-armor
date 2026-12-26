@@ -13,7 +13,7 @@ public final class Greaves {
         Items.COPPER_LEGGINGS, Items.IRON_LEGGINGS, Items.GOLDEN_LEGGINGS, Items.DIAMOND_LEGGINGS,
         Items.NETHERITE_LEGGINGS);
     // The last two are shins cut off inside the cuff, used only while the boots of either set cover the rest.
-    private static final List<Look> LOOKS = Look.all("Frostgreaves", "Emberguard", "Venomguard", "Voidguard", "Skyguard", "Solarguard", "Moonguard", "Hellguard", "Emberscale", "Reefguard", "Boneguard", "Fallenguard", "Crimsonguard", "Shogunguard", "Pharaohguard", "Dwarfguard", "Phoenixguard", "Titanguard", "Barkguard", "waist", "left", "right", "left_short", "right_short");
+    private static final List<Look> LOOKS = Look.all("Frostgreaves", "Emberguard", "Venomguard", "Voidguard", "Skyguard", "Solarguard", "Moonguard", "Hellguard", "Emberscale", "Reefguard", "Boneguard", "Fallenguard", "Crimsonguard", "Shogunguard", "Pharaohguard", "Dwarfguard", "Phoenixguard", "Titanguard", "Barkguard", "Soulguard", "waist", "left", "right", "left_short", "right_short");
 
     public static boolean matches(ItemStack stack) {
         return LEGGINGS.contains(stack.getItem()) && Look.find(LOOKS, stack) != null;

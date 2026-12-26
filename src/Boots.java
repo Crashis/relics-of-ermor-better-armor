@@ -11,7 +11,7 @@ import net.minecraft.world.item.*;
 public final class Boots {
     private static final Set<Item> BOOTS = Set.of(Items.LEATHER_BOOTS, Items.CHAINMAIL_BOOTS, Items.COPPER_BOOTS,
         Items.IRON_BOOTS, Items.GOLDEN_BOOTS, Items.DIAMOND_BOOTS, Items.NETHERITE_BOOTS);
-    private static final List<Look> LOOKS = Look.all("Frostboots", "Emberwalker", "Venomwalker", "Voidwalker", "Skywalker", "Sunwalker", "Moonwalker", "Ashwalker", "Flameclaw", "Seaborn", "Gravewalker", "Fallenwalker", "Crimsonwalker", "Roninwalker", "Sandwalker", "Forgewalker", "Dawnwalker", "Titanwalker", "Mosswalker", "left", "right");
+    private static final List<Look> LOOKS = Look.all("Frostboots", "Emberwalker", "Venomwalker", "Voidwalker", "Skywalker", "Sunwalker", "Moonwalker", "Ashwalker", "Flameclaw", "Seaborn", "Gravewalker", "Fallenwalker", "Crimsonwalker", "Roninwalker", "Sandwalker", "Forgewalker", "Dawnwalker", "Titanwalker", "Mosswalker", "Soulwalker", "left", "right");
 
     public static boolean matches(ItemStack stack) {
         return BOOTS.contains(stack.getItem()) && Look.find(LOOKS, stack) != null;
