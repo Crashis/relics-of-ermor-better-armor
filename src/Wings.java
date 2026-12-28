@@ -4,13 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,7 +23,7 @@ public final class Wings {
         // Harness first, then the five pieces of the left and of the right wing.
         var parts = new ArrayList<>(List.of("harness"));
         for (var side : List.of("left", "right")) for (var piece : PIECES) parts.add(piece + "_" + side);
-        LOOKS = Look.all("Frostwings", "Emberwings", "Venomwings", "Voidwings", "Seraphwings", "Solarwings", "Lunarwings", "Hellwings", "Infernowings", "Mantawings", "Cryptwings", "Fallenwings", "Crimsonwings", "Tenguwings", "Horuswings", "Forgewings", "Phoenixwings", "Crystalwings", "Leafwings", "Soulwings", parts.toArray(String[]::new));
+        LOOKS = Look.all(Look.More::wings, "Frostwings", "Emberwings", "Venomwings", "Voidwings", "Seraphwings", "Solarwings", "Lunarwings", "Hellwings", "Infernowings", "Mantawings", "Cryptwings", "Fallenwings", "Crimsonwings", "Tenguwings", "Horuswings", "Forgewings", "Phoenixwings", "Crystalwings", "Leafwings", "Soulwings", parts.toArray(String[]::new));
     }
 
     public static boolean matches(ItemStack stack) {
@@ -33,14 +31,13 @@ public final class Wings {
     }
 
     public static boolean render(HumanoidRenderState state, HumanoidModel<?> model, PoseStack pose, SubmitNodeCollector nodes, int light) {
-        var client = Minecraft.getInstance();
-        var copy = state.chestEquipment.copy();
-        var parts = Look.find(LOOKS, copy).parts();
+        var parts = Look.find(LOOKS, state.chestEquipment).parts();
+        var set = Worn.of(parts.getFirst());
+        if (set == null) return false;
+        if (!set.ready()) return true;
         var states = new ItemStackRenderState[parts.size()];
         for (int i = 0; i < parts.size(); i++) {
-            copy.set(DataComponents.ITEM_MODEL, parts.get(i));
-            states[i] = new ItemStackRenderState();
-            client.getItemModelResolver().updateForTopItem(states[i], copy, ItemDisplayContext.NONE, client.level, null, 0);
+            states[i] = set.state(parts.get(i), state.chestEquipment);
             if (states[i].isEmpty()) return false;
         }
         var flight = ((Flight.Holder) state).frostarmor$flight();
@@ -151,7 +148,9 @@ public final class Wings {
     }
 
     static SimpleParticleType particle(ItemStack stack) {
-        return switch (LOOKS.indexOf(Look.find(LOOKS, stack))) { case 1 -> ParticleTypes.SMALL_FLAME; case 2 -> ParticleTypes.ITEM_SLIME; case 3 -> ParticleTypes.REVERSE_PORTAL; case 4 -> ParticleTypes.END_ROD; case 5 -> ParticleTypes.WAX_ON; case 6 -> ParticleTypes.ELECTRIC_SPARK; case 7 -> ParticleTypes.LAVA; case 8 -> ParticleTypes.FLAME; case 9 -> ParticleTypes.SPLASH; case 10 -> ParticleTypes.SOUL; case 11 -> ParticleTypes.END_ROD; case 12 -> ParticleTypes.CRIMSON_SPORE; case 13 -> ParticleTypes.CHERRY_LEAVES; case 14 -> ParticleTypes.WAX_ON; case 15 -> ParticleTypes.SMOKE; case 16 -> ParticleTypes.SMALL_FLAME; case 17 -> ParticleTypes.END_ROD; case 18 -> ParticleTypes.COMPOSTER; case 19 -> ParticleTypes.FLAME; default -> ParticleTypes.SNOWFLAKE; };
+        int set = LOOKS.indexOf(Look.find(LOOKS, stack)), first = LOOKS.size() - Look.MORE.size();
+        if (set >= first) return Look.MORE.get(set - first).trail();
+        return switch (set) { case 1 -> ParticleTypes.SMALL_FLAME; case 2 -> ParticleTypes.ITEM_SLIME; case 3 -> ParticleTypes.REVERSE_PORTAL; case 4 -> ParticleTypes.END_ROD; case 5 -> ParticleTypes.WAX_ON; case 6 -> ParticleTypes.ELECTRIC_SPARK; case 7 -> ParticleTypes.LAVA; case 8 -> ParticleTypes.FLAME; case 9 -> ParticleTypes.SPLASH; case 10 -> ParticleTypes.SOUL; case 11 -> ParticleTypes.END_ROD; case 12 -> ParticleTypes.CRIMSON_SPORE; case 13 -> ParticleTypes.CHERRY_LEAVES; case 14 -> ParticleTypes.WAX_ON; case 15 -> ParticleTypes.SMOKE; case 16 -> ParticleTypes.SMALL_FLAME; case 17 -> ParticleTypes.END_ROD; case 18 -> ParticleTypes.COMPOSTER; case 19 -> ParticleTypes.FLAME; default -> ParticleTypes.SNOWFLAKE; };
     }
 
     /** Roughly where the tip of a wing is: the flying body lies along the view, its shoulders 1.3 blocks from the feet. */

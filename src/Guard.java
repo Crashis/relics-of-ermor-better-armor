@@ -4,13 +4,11 @@ import java.util.List;
 import java.util.Set;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.*;
 
@@ -18,7 +16,7 @@ public final class Guard {
     private static final Set<Item> CHESTPLATES = Set.of(Items.LEATHER_CHESTPLATE, Items.CHAINMAIL_CHESTPLATE,
         Items.COPPER_CHESTPLATE, Items.IRON_CHESTPLATE, Items.GOLDEN_CHESTPLATE, Items.DIAMOND_CHESTPLATE,
         Items.NETHERITE_CHESTPLATE);
-    private static final List<Look> LOOKS = Look.all("Frostguard", "Emberheart", "Venomheart", "Voidheart", "Dawnheart", "Solarheart", "Lunarheart", "Furnaceheart", "Wyrmheart", "Oceanheart", "Soulcage", "Fallenheart", "Crimsonheart", "Shogunheart", "Pharaohheart", "Dwarfheart", "Phoenixheart", "Titanheart", "Oakheart", "Soulheart", "body", "left", "right");
+    private static final List<Look> LOOKS = Look.all(Look.More::heart, "Frostguard", "Emberheart", "Venomheart", "Voidheart", "Dawnheart", "Solarheart", "Lunarheart", "Furnaceheart", "Wyrmheart", "Oceanheart", "Soulcage", "Fallenheart", "Crimsonheart", "Shogunheart", "Pharaohheart", "Dwarfheart", "Phoenixheart", "Titanheart", "Oakheart", "Soulheart", "body", "left", "right");
 
     public static boolean matches(ItemStack stack) {
         return CHESTPLATES.contains(stack.getItem()) && Look.find(LOOKS, stack) != null;
@@ -32,13 +30,13 @@ public final class Guard {
 
     static boolean render(ItemStack source, List<Identifier> parts, ModelPart[] bones, PoseStack pose,
                           SubmitNodeCollector nodes, int light, int outline) {
-        var client = Minecraft.getInstance();
-        var copy = source.copy();
+        var set = Worn.of(parts.getFirst());
+        if (set == null) return false;
+        // Better bare for the moment it takes to load than a flash of the vanilla armor.
+        if (!set.ready()) return true;
         var states = new ItemStackRenderState[parts.size()];
         for (int i = 0; i < parts.size(); i++) {
-            copy.set(DataComponents.ITEM_MODEL, parts.get(i));
-            states[i] = new ItemStackRenderState();
-            client.getItemModelResolver().updateForTopItem(states[i], copy, ItemDisplayContext.NONE, client.level, null, 0);
+            states[i] = set.state(parts.get(i), source);
             if (states[i].isEmpty()) return false;
         }
         for (int i = 0; i < parts.size(); i++) submit(states[i], bones[i], pose, nodes, light, outline);

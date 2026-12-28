@@ -4,7 +4,6 @@ import java.util.List;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import cz.sturc.frostarmor.mixin.EquineBones;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.animal.equine.HorseModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -12,18 +11,15 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.HorseRenderState;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.*;
 
-/** Froststeed, Embersteed, Venomsteed, Voidsteed, Skywarden, Solarsteed, Lunarsteed, Hellsteed, Flamesteed, Seaforge, Bonesteed, Fallensteed, Crimsonsteed, Shogunsteed, Pharaohsteed, Dwarfsteed, Phoenixsteed, Titansteed, Grovesteed and Soulsteed: a horse with such a name, or one wearing horse armor with such a name, wears the pack's own armor over the vanilla horse. */
+/** Froststeed, Embersteed, Venomsteed, Voidsteed, Skywarden, Solarsteed, Lunarsteed, Hellsteed, Flamesteed, Seaforge, Bonesteed, Fallensteed, Crimsonsteed, Shogunsteed, Pharaohsteed, Dwarfsteed, Phoenixsteed, Titansteed, Grovesteed and Soulsteed: a horse with such a name, or one wearing horse armor with such a name, wears its own armor over the vanilla horse. */
 public final class Steed extends RenderLayer<HorseRenderState, HorseModel> {
     /** The head armor is carved along the resting bone, so it needs no turn. */
     static final float HEAD_TURN = 0;
     private static final String[] PARTS = {"body", "tail", "head", "hind_left", "hind_right", "fore_left", "fore_right", "saddle"};
-    private static final List<Look> LOOKS = Look.all("Froststeed", "Embersteed", "Venomsteed", "Voidsteed", "Skywarden", "Solarsteed", "Lunarsteed", "Hellsteed", "Flamesteed", "Seaforge", "Bonesteed", "Fallensteed", "Crimsonsteed", "Shogunsteed", "Pharaohsteed", "Dwarfsteed", "Phoenixsteed", "Titansteed", "Grovesteed", "Soulsteed", PARTS);
+    private static final List<Look> LOOKS = Look.all(Look.More::steed, "Froststeed", "Embersteed", "Venomsteed", "Voidsteed", "Skywarden", "Solarsteed", "Lunarsteed", "Hellsteed", "Flamesteed", "Seaforge", "Bonesteed", "Fallensteed", "Crimsonsteed", "Shogunsteed", "Pharaohsteed", "Dwarfsteed", "Phoenixsteed", "Titansteed", "Grovesteed", "Soulsteed", PARTS);
 
     public Steed(RenderLayerParent<HorseRenderState, HorseModel> renderer) {
         super(renderer);
@@ -47,11 +43,8 @@ public final class Steed extends RenderLayer<HorseRenderState, HorseModel> {
     }
 
     private static boolean packActive(Look look) {
-        var manager = Crown.resources.get();
-        for (var part : look.parts())
-            for (var file : new String[]{"items/", "models/item/"})
-                if (manager.getResource(part.withPath(file + part.getPath() + ".json")).isEmpty()) return false;
-        return true;
+        // In the inventory horse armor is the head alone.
+        return Crown.resources.get().getResource(look.model().withPath(path -> path.replace(".json", "_head_icon.json"))).isPresent();
     }
 
     @Override public void submit(PoseStack pose, SubmitNodeCollector nodes, int light, HorseRenderState state, float yRot, float xRot) {
@@ -60,6 +53,8 @@ public final class Steed extends RenderLayer<HorseRenderState, HorseModel> {
         var body = bones.frostarmor$body();
         int overlay = LivingEntityRenderer.getOverlayCoords(state, 0);
         var parts = ((SteedState) state).frostarmor$steed().parts();
+        var set = Worn.of(parts.getFirst());
+        if (set == null || !set.ready()) return;
         int count = state.saddle.isEmpty() ? PARTS.length - 1 : PARTS.length;
         for (int i = 0; i < count; i++) {
             pose.pushPose();
@@ -73,7 +68,7 @@ public final class Steed extends RenderLayer<HorseRenderState, HorseModel> {
                     default -> leg(bones, PARTS[i]).translateAndRotate(pose);
                 }
                 pose.rotateDegrees(Axis.XP, 180);
-                item(parts.get(i)).submit(pose, nodes, light, overlay, state.outlineColor);
+                set.state(parts.get(i), ItemStack.EMPTY).submit(pose, nodes, light, overlay, state.outlineColor);
             } finally {
                 pose.popPose();
             }
@@ -87,14 +82,5 @@ public final class Steed extends RenderLayer<HorseRenderState, HorseModel> {
             case "fore_left" -> bones.frostarmor$leftFrontLeg();
             default -> bones.frostarmor$rightFrontLeg();
         };
-    }
-
-    private static ItemStackRenderState item(Identifier part) {
-        var client = Minecraft.getInstance();
-        var stack = new ItemStack(Items.SADDLE);
-        stack.set(DataComponents.ITEM_MODEL, part);
-        var state = new ItemStackRenderState();
-        client.getItemModelResolver().updateForTopItem(state, stack, ItemDisplayContext.NONE, client.level, null, 0);
-        return state;
     }
 }
