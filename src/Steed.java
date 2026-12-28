@@ -64,6 +64,8 @@ public final class Steed extends RenderLayer<HorseRenderState, HorseModel> {
         for (int i = 0; i < count; i++) {
             pose.pushPose();
             try {
+                // The root carries the 1.1 scale of the vanilla horse.
+                getParentModel().root().translateAndRotate(pose);
                 switch (PARTS[i]) {
                     case "body", "saddle" -> body.translateAndRotate(pose);
                     case "tail" -> { body.translateAndRotate(pose); bones.frostarmor$tail().translateAndRotate(pose); }
