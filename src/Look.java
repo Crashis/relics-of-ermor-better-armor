@@ -18,7 +18,16 @@ public record Look(Component name, Identifier model, List<Identifier> parts) {
         new More("inkarmor", "Inkcrown", "Inkheart", "Inkguard", "Inkwalker", "Inkwings", "Inksteed", ParticleTypes.SQUID_INK),
         new More("jesterarmor", "Jestercrown", "Jesterheart", "Jesterguard", "Jesterwalker", "Jesterwings", "Jestersteed", ParticleTypes.NOTE),
         new More("chitinarmor", "Chitincrown", "Chitinheart", "Chitinguard", "Chitinwalker", "Chitinwings", "Chitinsteed", ParticleTypes.WAX_ON),
-        new More("paladinarmor", "Paladincrown", "Paladinheart", "Paladinguard", "Paladinwalker", "Paladinwings", "Paladinsteed", ParticleTypes.END_ROD));
+        new More("paladinarmor", "Paladincrown", "Paladinheart", "Paladinguard", "Paladinwalker", "Paladinwings", "Paladinsteed", ParticleTypes.END_ROD),
+        new More("legionarmor", "Legioncrown", "Legionheart", "Legionguard", "Legionwalker", "Legionwings", "Legionsteed", ParticleTypes.FIREWORK),
+        new More("rajaharmor", "Rajahcrown", "Rajahheart", "Rajahguard", "Rajahwalker", "Rajahwings", "Rajahsteed", ParticleTypes.HAPPY_VILLAGER),
+        new More("vikingarmor", "Vikingcrown", "Vikingheart", "Vikingguard", "Vikingwalker", "Vikingwings", "Vikingsteed", ParticleTypes.SNOWFLAKE),
+        new More("sultanarmor", "Sultancrown", "Sultanheart", "Sultanguard", "Sultanwalker", "Sultanwings", "Sultansteed", ParticleTypes.ENCHANT),
+        new More("cyberarmor", "Cybercrown", "Cyberheart", "Cyberguard", "Cyberwalker", "Cyberwings", "Cybersteed", ParticleTypes.ELECTRIC_SPARK),
+        new More("nomadarmor", "Nomadcrown", "Nomadheart", "Nomadguard", "Nomadwalker", "Nomadwings", "Nomadsteed", ParticleTypes.WAX_OFF),
+        new More("spartaarmor", "Spartacrown", "Spartaheart", "Spartaguard", "Spartawalker", "Spartawings", "Spartasteed", ParticleTypes.SMALL_FLAME),
+        new More("samuraiarmor", "Samuraicrown", "Samuraiheart", "Samuraiguard", "Samuraiwalker", "Samuraiwings", "Samuraisteed", ParticleTypes.CHERRY_LEAVES),
+        new More("athenaarmor", "Athenacrown", "Athenaheart", "Athenaguard", "Athenawalker", "Athenawings", "Athenasteed", ParticleTypes.ENCHANTED_HIT));
 
     static Look of(String mod, String name, String... parts) {
         String id = name.toLowerCase(java.util.Locale.ROOT).replace(" ", "");
